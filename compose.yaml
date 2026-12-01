@@ -1,0 +1,25 @@
+# Keycloak for the sql-gen chatbot on a host with Docker. Development mode only: HTTP, dev-file database inside the
+# container. The same realm as ./kc.sh start, which needs no Docker (see README.md).
+#
+#   ./kc.sh env                                  # writes .env with the passwords; compose reads the same file
+#   docker compose up -d
+#   ./kc.sh wait && ./kc.sh passwords && ./kc.sh check
+#
+# "docker compose down" removes the container and its database: the next "up" imports the realm file again, with
+# new signing keys, and the passwords must be set again.
+name: sql-gen-keycloak
+
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_ADMIN_USER:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD:?KC_ADMIN_PASSWORD is not set, run ./kc.sh env}
+      # The "iss" claim of every token. It must equal the issuer that the API is configured with, byte for byte.
+      KC_HOSTNAME: http://localhost:${KC_PORT:-8180}
+    ports:
+      # Loopback only: dev mode serves the admin console and the logins over plain HTTP.
+      - "127.0.0.1:${KC_PORT:-8180}:8080"
+    volumes:
+      - ./realm/sqlgen-realm.json:/opt/keycloak/data/import/sqlgen-realm.json:ro

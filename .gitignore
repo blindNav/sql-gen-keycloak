@@ -1,0 +1,11 @@
+### Local settings and passwords (written by kc.sh) ###
+.env
+.env.*
+
+### Downloaded Keycloak, its dev database, log and pid (written by kc.sh) ###
+.keycloak/
+
+### IDE ###
+.idea/
+.vscode/
+*.iml

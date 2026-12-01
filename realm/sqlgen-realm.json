@@ -1,0 +1,179 @@
+{
+  "realm": "sqlgen",
+  "displayName": "Text-to-SQL chatbot (dev)",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "rememberMe": false,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": true,
+  "passwordPolicy": "length(12)",
+  "defaultSignatureAlgorithm": "RS256",
+  "accessTokenLifespan": 300,
+  "clients": [
+    {
+      "clientId": "sql-gen-api",
+      "name": "Text-to-SQL API",
+      "description": "Resource server. It is only the audience of the access tokens: every flow is off, so it cannot request a token.",
+      "enabled": true,
+      "publicClient": false,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": false
+    },
+    {
+      "clientId": "sql-gen-ui",
+      "name": "Text-to-SQL chat UI",
+      "description": "Public client of the chat UI (project sql-gen-ui, Vite dev server on http://localhost:5173): authorization code flow with PKCE (S256), exact redirect URI. Direct access grants are on in this dev realm only, for curl and run.sh ask / embed.",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": false,
+      "redirectUris": [
+        "http://localhost:5173/"
+      ],
+      "webOrigins": [
+        "http://localhost:5173"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:5173/"
+      },
+      "defaultClientScopes": [
+        "basic"
+      ],
+      "optionalClientScopes": [
+        "profile",
+        "email"
+      ],
+      "protocolMappers": [
+        {
+          "name": "aud-sql-gen-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "sql-gen-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "username": "an.nguyen",
+      "email": "an.nguyen@example.com",
+      "emailVerified": true,
+      "firstName": "An",
+      "lastName": "Nguyen",
+      "enabled": true
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "username": "bao.tran",
+      "email": "bao.tran@example.com",
+      "emailVerified": true,
+      "firstName": "Bao",
+      "lastName": "Tran",
+      "enabled": true
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000003",
+      "username": "chi.pham",
+      "email": "chi.pham@example.com",
+      "emailVerified": true,
+      "firstName": "Chi",
+      "lastName": "Pham",
+      "enabled": true
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000004",
+      "username": "dung.le",
+      "email": "dung.le@example.com",
+      "emailVerified": true,
+      "firstName": "Dung",
+      "lastName": "Le",
+      "enabled": true
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000005",
+      "username": "ha.vo",
+      "email": "ha.vo@example.com",
+      "emailVerified": true,
+      "firstName": "Ha",
+      "lastName": "Vo",
+      "enabled": true
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000006",
+      "username": "khanh.hoang",
+      "email": "khanh.hoang@example.com",
+      "emailVerified": true,
+      "firstName": "Khanh",
+      "lastName": "Hoang",
+      "enabled": true
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000007",
+      "username": "linh.do",
+      "email": "linh.do@example.com",
+      "emailVerified": true,
+      "firstName": "Linh",
+      "lastName": "Do",
+      "enabled": true
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000008",
+      "username": "minh.bui",
+      "email": "minh.bui@example.com",
+      "emailVerified": true,
+      "firstName": "Minh",
+      "lastName": "Bui",
+      "enabled": true
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000009",
+      "username": "nam.dang",
+      "email": "nam.dang@example.com",
+      "emailVerified": true,
+      "firstName": "Nam",
+      "lastName": "Dang",
+      "enabled": true
+    },
+    {
+      "id": "00000000-0000-4000-8000-00000000000a",
+      "username": "oanh.truong",
+      "email": "oanh.truong@example.com",
+      "emailVerified": true,
+      "firstName": "Oanh",
+      "lastName": "Truong",
+      "enabled": true
+    },
+    {
+      "id": "00000000-0000-4000-8000-00000000000b",
+      "username": "phuc.vu",
+      "email": "phuc.vu@example.com",
+      "emailVerified": true,
+      "firstName": "Phuc",
+      "lastName": "Vu",
+      "enabled": true
+    },
+    {
+      "id": "00000000-0000-4000-8000-00000000000c",
+      "username": "quyen.mai",
+      "email": "quyen.mai@example.com",
+      "emailVerified": true,
+      "firstName": "Quyen",
+      "lastName": "Mai",
+      "enabled": false
+    }
+  ]
+}
